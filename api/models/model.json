@@ -1,0 +1,78 @@
+{
+  "algorithm": "SVM",
+  "params": {
+    "C": "10",
+    "kernel": "linear",
+    "scaler": "StandardScaler"
+  },
+  "features": [
+    "gold_diff",
+    "xp_diff",
+    "kills_diff",
+    "dragons_diff",
+    "heralds_diff",
+    "towers_diff",
+    "first_blood"
+  ],
+  "trained_at": "2026-11-18T17:14:09+00:00",
+  "sklearn_version": "1.7.2",
+  "n_train": 7903,
+  "n_test": 1976,
+  "cv_folds": 10,
+  "test_metrics": {
+    "accuracy": 0.7277,
+    "f1": 0.7302,
+    "precision": 0.7222,
+    "recall": 0.7383
+  },
+  "confusion_matrix": [
+    [
+      710,
+      280
+    ],
+    [
+      258,
+      728
+    ]
+  ],
+  "baseline_accuracy": 0.501,
+  "comparison": [
+    {
+      "algorithm": "KNN",
+      "cv_accuracy": 0.7287,
+      "params": {
+        "metric": "euclidean",
+        "n_neighbors": "29",
+        "weights": "uniform",
+        "scaler": "StandardScaler"
+      }
+    },
+    {
+      "algorithm": "Árvore",
+      "cv_accuracy": 0.7269,
+      "params": {
+        "criterion": "entropy",
+        "max_depth": "6",
+        "min_samples_leaf": "100",
+        "scaler": "MinMaxScaler"
+      }
+    },
+    {
+      "algorithm": "Naive Bayes",
+      "cv_accuracy": 0.7287,
+      "params": {
+        "var_smoothing": "1e-05",
+        "scaler": "nenhuma"
+      }
+    },
+    {
+      "algorithm": "SVM",
+      "cv_accuracy": 0.731,
+      "params": {
+        "C": "10",
+        "kernel": "linear",
+        "scaler": "StandardScaler"
+      }
+    }
+  ]
+}
