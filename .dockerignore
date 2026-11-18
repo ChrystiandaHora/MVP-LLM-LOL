@@ -1,0 +1,13 @@
+.venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.git/
+.DS_Store
+.env
+data/
+api/data/
+notebook/
+docs/
+front/
+README.md

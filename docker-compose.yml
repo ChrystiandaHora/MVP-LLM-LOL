@@ -1,0 +1,37 @@
+# Sobe a aplicação completa:
+#   ./start.sh                 (escolhe portas livres automaticamente)
+#   docker compose up --build  (usa as portas do .env ou as padrão)
+#
+# Portas no host (configuráveis no .env, ver .env.example):
+#   FRONT_PORT (padrão 8080) -> front-end; a API é acessada por ele em /api
+#   API_PORT   (padrão 5050) -> API direta, para o Swagger em /openapi/swagger
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mvp-lol-api
+    ports:
+      - "${API_PORT:-5050}:5050"
+    environment:
+      # O front usa o proxy /api (mesma origem); o CORS só libera o próprio front.
+      ALLOWED_ORIGINS: http://localhost:${FRONT_PORT:-8080}
+    volumes:
+      # Histórico de previsões (SQLite) sobrevive a reinícios dos contêineres.
+      - historico:/app/data
+    restart: unless-stopped
+
+  front:
+    build:
+      context: ./front
+    image: mvp-lol-front
+    ports:
+      - "${FRONT_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  historico:
