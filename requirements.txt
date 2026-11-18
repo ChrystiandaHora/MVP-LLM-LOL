@@ -1,0 +1,16 @@
+# Dependências de produção da API (as de teste ficam em requirements-dev.txt)
+
+# API
+flask==3.1.3
+flask-openapi3==4.3.2
+flask-openapi3-swagger==5.31.0
+flask-cors==6.0.5
+pydantic==2.14.3
+gunicorn==27.0.1
+sqlalchemy==2.1.9
+
+# Modelo (a versão do scikit-learn precisa ser a mesma que gerou o model.pkl)
+scikit-learn==1.7.2
+pandas==2.3.3
+numpy==2.5.5
+joblib==1.6.0

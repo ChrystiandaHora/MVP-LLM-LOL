@@ -1,0 +1,9 @@
+[project]
+name = "mvp-lol"
+version = "0.1.0"
+description = "Previsão do vencedor de partidas de League of Legends pelos 10 primeiros minutos"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["api", "ml", "api/tests"]
+testpaths = ["api/tests"]

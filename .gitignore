@@ -1,0 +1,43 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Variáveis de ambiente e segredos (o .env.example é versionado de propósito)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Banco do histórico de previsões (gerado em tempo de execução)
+api/data/
+*.db
+*.sqlite3
+
+# Logs
+*.log
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
