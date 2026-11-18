@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quem vence? LoL aos 10 minutos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ícones SVG reutilizados (sem emoji) -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="i-sim" viewBox="0 0 24 24"><path d="M4 6h10M4 12h6M4 18h12M18 4v4M14 10v4M20 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="topo">
+    <div class="wrap topo-linha">
+      <div>
+        <p class="eyebrow"><span class="ao-vivo" aria-hidden="true"></span>Previsão por machine learning</p>
+        <h1>Quem vence a partida?</h1>
+      </div>
+      <nav class="abas" role="tablist" aria-label="Seções">
+        <button role="tab" id="aba-simulador" aria-controls="painel-simulador" aria-selected="true">
+          <svg aria-hidden="true"><use href="#i-sim"/></svg>Simulador
+        </button>
+        <button role="tab" id="aba-historico" aria-controls="painel-historico" aria-selected="false" tabindex="-1">
+          <svg aria-hidden="true"><use href="#i-hist"/></svg>Histórico
+        </button>
+        <button role="tab" id="aba-modelo" aria-controls="painel-modelo" aria-selected="false" tabindex="-1">
+          <svg aria-hidden="true"><use href="#i-model"/></svg>Sobre o modelo
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- SIMULADOR -->
+    <section id="painel-simulador" role="tabpanel" aria-labelledby="aba-simulador">
+
+      <!-- Placar de transmissão: elemento de assinatura da tela -->
+      <div id="placar" class="placar" data-lider="empate" aria-live="polite">
+        <div class="placa placa-azul">
+          <span class="placa-time">Time Azul</span>
+          <strong id="pct-azul" class="placa-pct">50%</strong>
+        </div>
+        <div class="relogio">
+          <span class="relogio-tempo">10:00</span>
+          <span id="veredito" class="relogio-veredito">Partida empatada</span>
+        </div>
+        <div class="placa placa-vermelho">
+          <span class="placa-time">Time Vermelho</span>
+          <strong id="pct-vermelho" class="placa-pct">50%</strong>
+        </div>
+        <div class="cabo" aria-hidden="true">
+          <div class="cabo-vermelho"></div>
+          <div id="cabo-azul" class="cabo-azul"></div>
+          <div class="cabo-meio"></div>
+        </div>
+      </div>
+      <p id="status" class="status" role="status"></p>
+
+      <div class="sim-grid">
+        <form id="form-partida" class="painel controles" novalidate>
+          <header class="painel-cabeca">
+            <h2>Estado da partida</h2>
+            <p class="dica">Ponto de vista do <span class="t-azul">azul</span>. Negativo = vantagem do <span class="t-vermelho">vermelho</span>.</p>
+          </header>
+
+          <div class="slider">
+            <label for="gold_diff">Ouro <output for="gold_diff" id="out-gold_diff">0</output></label>
+            <input type="range" id="gold_diff" name="gold_diff" min="-10000" max="10000" step="100" value="0">
+          </div>
+          <div class="slider">
+            <label for="xp_diff">Experiência <output for="xp_diff" id="out-xp_diff">0</output></label>
+            <input type="range" id="xp_diff" name="xp_diff" min="-10000" max="10000" step="100" value="0">
+          </div>
+          <div class="slider">
+            <label for="kills_diff">Abates <output for="kills_diff" id="out-kills_diff">0</output></label>
+            <input type="range" id="kills_diff" name="kills_diff" min="-15" max="15" step="1" value="0">
+          </div>
+          <div class="slider">
+            <label for="towers_diff">Torres <output for="towers_diff" id="out-towers_diff">0</output></label>
+            <input type="range" id="towers_diff" name="towers_diff" min="-4" max="4" step="1" value="0">
+          </div>
+
+          <fieldset class="segmento">
+            <legend>Dragão</legend>
+            <label><input type="radio" name="dragons_diff" value="1"><span>Azul</span></label>
+            <label><input type="radio" name="dragons_diff" value="0" checked><span>Ninguém</span></label>
+            <label><input type="radio" name="dragons_diff" value="-1"><span>Vermelho</span></label>
+          </fieldset>
+          <fieldset class="segmento">
+            <legend>Arauto</legend>
+            <label><input type="radio" name="heralds_diff" value="1"><span>Azul</span></label>
+            <label><input type="radio" name="heralds_diff" value="0" checked><span>Ninguém</span></label>
+            <label><input type="radio" name="heralds_diff" value="-1"><span>Vermelho</span></label>
+          </fieldset>
+          <fieldset class="segmento">
+            <legend>Primeiro abate</legend>
+            <label><input type="radio" name="first_blood" value="1"><span>Azul</span></label>
+            <label><input type="radio" name="first_blood" value="0" checked><span>Vermelho</span></label>
+          </fieldset>
+
+          <div class="acoes">
+            <button type="submit" class="btn-destaque"><svg aria-hidden="true"><use href="#i-save"/></svg>Registrar previsão</button>
+            <button type="button" id="btn-exemplo" class="btn-linha">Exemplo</button>
+            <button type="button" id="btn-zerar" class="btn-linha">Zerar</button>
+          </div>
+        </form>
+
+        <div class="coluna">
+          <section class="painel">
+            <header class="painel-cabeca">
+              <h2>Por que essa previsão?</h2>
+              <p class="dica">Quanto cada fator muda a chance do azul, comparado a estar empatado (pontos percentuais).</p>
+            </header>
+            <div id="fatores" class="fatores"></div>
+            <p class="nota">Abates e torres geram ouro. Como o ouro já carrega esse efeito, eles podem aparecer com peso pequeno ou até invertido: é o efeito de fatores correlacionados.</p>
+          </section>
+
+          <section class="painel">
+            <header class="painel-cabeca painel-cabeca-linha">
+              <h2>Curva de vitória do azul</h2>
+              <label class="select-curva">variar
+                <select id="curva-fator">
+                  <option value="gold_diff">ouro</option>
+                  <option value="xp_diff">experiência</option>
+                  <option value="kills_diff">abates</option>
+                  <option value="towers_diff">torres</option>
+                </select>
+              </label>
+            </header>
+            <div id="curva" class="curva" role="img" aria-label="Gráfico da chance de vitória do azul"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="painel-historico" role="tabpanel" aria-labelledby="aba-historico" hidden>
+      <div class="painel">
+        <header class="painel-cabeca painel-cabeca-linha">
+          <h2>Previsões registradas</h2>
+          <div class="acoes">
+            <button type="button" id="btn-atualizar" class="btn-linha">Atualizar</button>
+            <button type="button" id="btn-limpar" class="btn-linha perigo">Limpar histórico</button>
+          </div>
+        </header>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th scope="col">Quando</th><th scope="col">Ouro</th><th scope="col">XP</th>
+                <th scope="col">Abates</th><th scope="col">Torres</th><th scope="col">Dragão</th>
+                <th scope="col">Arauto</th><th scope="col">1º abate</th><th scope="col">Vencedor</th><th scope="col">Confiança</th>
+              </tr>
+            </thead>
+            <tbody id="historico-linhas"></tbody>
+          </table>
+        </div>
+        <p id="historico-vazio" class="vazio">Nenhuma previsão registrada ainda. Ajuste a partida no simulador e use <strong>Registrar previsão</strong>.</p>
+      </div>
+    </section>
+
+    <!-- SOBRE O MODELO -->
+    <section id="painel-modelo" role="tabpanel" aria-labelledby="aba-modelo" hidden>
+      <div id="modelo-conteudo" class="modelo-grid">
+        <div class="painel esqueleto" aria-hidden="true"></div>
+        <div class="painel esqueleto" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap rodape">
+    Projeto acadêmico (MVP PUC-Rio) · Modelo treinado com cerca de 9,9 mil partidas ranqueadas Diamante ·
+    Não afiliado à Riot Games · Não use para apostas.
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
