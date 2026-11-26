@@ -19,6 +19,8 @@ coverage.xml
 
 # Notebooks
 .ipynb_checkpoints/
+notebook/modelo_exportado/
+notebook/modelo_exportado.zip
 
 # Variáveis de ambiente e segredos (o .env.example é versionado de propósito)
 .env
