@@ -150,6 +150,7 @@ main { padding-top: var(--e5); padding-bottom: var(--e6); }
 .slider output { font: 400 18px var(--fonte-display); font-variant-numeric: tabular-nums; color: var(--texto); letter-spacing: 0; text-transform: none; }
 .slider output.pos { color: var(--azul-claro); }
 .slider output.neg { color: var(--vermelho-claro); }
+.slider-dica { color: var(--mudo); font-size: 13px; line-height: 1.4; margin: var(--e1) 0 0; }
 
 input[type="range"] {
   -webkit-appearance: none; appearance: none; width: 100%; height: var(--toque); margin: 0;
