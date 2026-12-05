@@ -7,10 +7,11 @@ etc.), com folga, para recusar valores impossíveis antes de chegarem ao modelo.
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 # Fatores contínuos que o simulador pode variar para desenhar a curva de chance.
 CurveFeature = Literal["gold_diff", "xp_diff", "kills_diff", "towers_diff"]
+FIRST_BLOOD_VALUES = (0, 0.5, 1)
 
 
 class MatchStats(BaseModel):
@@ -24,7 +25,17 @@ class MatchStats(BaseModel):
     dragons_diff: int = Field(ge=-1, le=1, description="1 se o azul pegou o dragão, -1 se o vermelho, 0 se ninguém")
     heralds_diff: int = Field(ge=-1, le=1, description="1 se o azul pegou o Arauto, -1 se o vermelho, 0 se ninguém")
     towers_diff: int = Field(ge=-5, le=5, description="Torres derrubadas pelo azul menos pelo vermelho")
-    first_blood: int = Field(ge=0, le=1, description="1 se o azul fez o primeiro abate, 0 se foi o vermelho")
+    first_blood: float = Field(
+        ge=0, le=1, description="1 se o azul fez o primeiro abate, 0 se foi o vermelho, 0.5 se ainda não houve"
+    )
+
+    @field_validator("first_blood")
+    @classmethod
+    def first_blood_is_a_known_side(cls, value: float) -> float:
+        # O modelo foi treinado com 0/1; 0.5 é o meio-termo que o preditor já usa como "ninguém".
+        if value not in FIRST_BLOOD_VALUES:
+            raise ValueError("Use 1 (azul), 0 (vermelho) ou 0.5 (ninguém)")
+        return value
 
 
 class ContributionOut(BaseModel):
@@ -66,7 +77,7 @@ class HistoryQuery(BaseModel):
 class HistoryEntryOut(BaseModel):
     id: int
     created_at: datetime
-    stats: dict[str, int]
+    stats: dict[str, int | float]
     blue_wins: bool
     winner: str
     probability: float

@@ -81,9 +81,34 @@ def test_model_info_describes_the_model(client):
     assert {row["algorithm"] for row in body["comparison"]} >= {"KNN", "Árvore", "Naive Bayes", "SVM"}
 
 
+def test_predict_accepts_first_blood_by_nobody(client, even_match):
+    response = client.post("/predict", json={**even_match, "first_blood": 0.5})
+
+    assert response.status_code == 200
+    body = response.get_json()
+    first_blood = next(c for c in body["contributions"] if c["feature"] == "first_blood")
+    assert first_blood["impact"] == 0
+    assert body["blue_probability"] == pytest.approx(0.5, abs=0.01)
+
+
+def test_first_blood_by_nobody_is_saved_in_history(client, even_match):
+    client.post("/predict", json={**even_match, "first_blood": 0.5})
+
+    entries = client.get("/history").get_json()["entries"]
+
+    assert entries[0]["stats"]["first_blood"] == 0.5
+
+
 @pytest.mark.parametrize(
     "field, value",
-    [("gold_diff", 999_999), ("first_blood", 2), ("dragons_diff", -5), ("kills_diff", "muitos")],
+    [
+        ("gold_diff", 999_999),
+        ("first_blood", 2),
+        ("first_blood", 0.3),
+        ("first_blood", -1),
+        ("dragons_diff", -5),
+        ("kills_diff", "muitos"),
+    ],
 )
 def test_out_of_range_input_is_rejected(client, even_match, field, value):
     response = client.post("/predict", json={**even_match, field: value})

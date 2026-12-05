@@ -38,7 +38,7 @@ class _PredictionRow(_Base):
 class HistoryEntry:
     id: int
     created_at: datetime
-    stats: dict[str, int]
+    stats: dict[str, int | float]
     blue_wins: bool
     probability: float
 
