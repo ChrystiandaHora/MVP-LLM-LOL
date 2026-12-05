@@ -2,6 +2,7 @@
 const Views = (() => {
   const { el } = Charts;
   const SIDE = { 1: "Azul", 0: "—", "-1": "Vermelho" };
+  const FIRST_BLOOD = { 1: "Azul", 0.5: "—", 0: "Vermelho" };
   const ALGORITHM_NOTES = {
     SVM: "Máquina de vetores de suporte",
     KNN: "K vizinhos mais próximos",
@@ -19,7 +20,7 @@ const Views = (() => {
       const when = new Date(entry.created_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
       const cells = [
         when, signed(s.gold_diff), signed(s.xp_diff), signed(s.kills_diff), signed(s.towers_diff),
-        SIDE[s.dragons_diff], SIDE[s.heralds_diff], s.first_blood === 1 ? "Azul" : "Vermelho",
+        SIDE[s.dragons_diff], SIDE[s.heralds_diff], FIRST_BLOOD[s.first_blood],
       ].map((text) => el("td", "", text));
       const winner = el("td");
       winner.append(el("span", `badge ${entry.blue_wins ? "azul" : "vermelho"}`, entry.winner));

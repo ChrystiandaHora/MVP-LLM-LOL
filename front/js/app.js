@@ -3,7 +3,7 @@
   const FIELDS = ["gold_diff", "xp_diff", "kills_diff", "dragons_diff", "heralds_diff", "towers_diff", "first_blood"];
   const SLIDERS = ["gold_diff", "xp_diff", "kills_diff", "towers_diff"];
   const CURVE_UNITS = { gold_diff: "diferença de ouro", xp_diff: "diferença de experiência", kills_diff: "diferença de abates", towers_diff: "diferença de torres" };
-  const EVEN_MATCH = { gold_diff: 0, xp_diff: 0, kills_diff: 0, dragons_diff: 0, heralds_diff: 0, towers_diff: 0, first_blood: 0 };
+  const EVEN_MATCH = { gold_diff: 0, xp_diff: 0, kills_diff: 0, dragons_diff: 0, heralds_diff: 0, towers_diff: 0, first_blood: 0.5 };
   const EXAMPLE = { gold_diff: 3200, xp_diff: 2500, kills_diff: 5, dragons_diff: 1, heralds_diff: 0, towers_diff: 1, first_blood: 1 };
   const DEBOUNCE_MS = 120;
   const STATUS_CLEAR_MS = 3000;
@@ -23,7 +23,7 @@
   function readStats() {
     return Object.fromEntries(FIELDS.map((name) => {
       const field = form.elements[name];
-      return [name, Number.parseInt(field.value, 10)];
+      return [name, Number(field.value)];
     }));
   }
 

@@ -85,7 +85,8 @@
           </div>
           <div class="slider">
             <label for="towers_diff">Torres <output for="towers_diff" id="out-towers_diff">0</output></label>
-            <input type="range" id="towers_diff" name="towers_diff" min="-4" max="4" step="1" value="0">
+            <input type="range" id="towers_diff" name="towers_diff" min="-4" max="4" step="1" value="0" aria-describedby="dica-torres">
+            <p id="dica-torres" class="slider-dica">Cada torre rende ouro ao time. Aumente o ouro junto: torre a mais com o ouro empatado indica que o time está atrás em outra parte do jogo, e a chance cai.</p>
           </div>
 
           <fieldset class="segmento">
@@ -103,7 +104,8 @@
           <fieldset class="segmento">
             <legend>Primeiro abate</legend>
             <label><input type="radio" name="first_blood" value="1"><span>Azul</span></label>
-            <label><input type="radio" name="first_blood" value="0" checked><span>Vermelho</span></label>
+            <label><input type="radio" name="first_blood" value="0.5" checked><span>Ninguém</span></label>
+            <label><input type="radio" name="first_blood" value="0"><span>Vermelho</span></label>
           </fieldset>
 
           <div class="acoes">
