@@ -96,23 +96,65 @@ e depois `docker compose down`.
 
 ## Como rodar sem Docker
 
+Testado com **Python 3.12** em macOS. Todos os comandos rodam a partir da pasta raiz do
+projeto. Se o app estiver rodando no Docker, desligue antes (`docker compose down`),
+porque a API local usa a mesma porta 5050.
+
+**1. Baixar o projeto e criar o ambiente** (cerca de 2 minutos)
+
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+git clone https://github.com/ChrystiandaHora/MVP-LLM-LOL.git
+cd MVP-LLM-LOL
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
+```
 
-# (opcional) treinar de novo e exportar o modelo
+**2. (Opcional) Gerar o modelo de novo** (cerca de 1 minuto)
+
+O repositório já traz o modelo treinado em `api/models/`. Para gerá-lo do zero:
+
+```bash
 python ml/train.py
+```
 
-# testes
+O script faz o mesmo processo do notebook (holdout, validação cruzada, GridSearch dos
+4 algoritmos) e grava o resultado no lugar de onde a API lê:
+`api/models/model.pkl` (Pipeline), `model.pkl.sha256` (hash conferido pela API),
+`model.json` (métricas exibidas no front) e `api/tests/data/golden_test.csv`
+(conjunto de teste usado pelo PyTest). Com a semente fixa, o modelo gerado é idêntico
+ao do repositório: acurácia 0,7277 e F1 0,7302 no teste.
+
+**3. Validar o modelo com o PyTest** (alguns segundos)
+
+```bash
 pytest
+```
 
-# API em http://localhost:5050 (Swagger em /openapi/swagger)
+Devem passar 39 testes. Os de `api/tests/test_model_performance.py` são a barreira de
+desempenho: se o modelo não atingir os requisitos, eles falham e o modelo não deve
+ir para a API.
+
+**4. Subir a API** (deixe este terminal aberto)
+
+```bash
 python api/app.py
 ```
 
-Depois abra `front/index.html` no navegador (com a API rodando).
+A API fica em http://localhost:5050 (`/health` responde `{"status":"ok"}`). Ela só
+carrega o `model.pkl` se o hash bater. Se você gerar um modelo novo com a API no ar,
+reinicie a API para ela carregar o arquivo novo.
 
-> No macOS, a porta 5000 é ocupada pelo AirPlay; por isso a API usa a 5050 (`PORT` muda a porta).
+**5. Abrir o front-end**
+
+Abra o arquivo `front/index.html` no navegador (duplo clique ou arrastar para a
+janela). Aberto direto do disco, o front chama a API em `http://localhost:5050`, por
+isso a API precisa estar nessa porta. Mexa nos controles para ver a chance mudar e
+use **Registrar previsão** para gravar no histórico.
+
+**Para desligar:** `Ctrl + C` no terminal da API e depois `deactivate`.
+
+> No macOS, a porta 5000 é ocupada pelo AirPlay; por isso a API usa a 5050.
 
 ## Licença
 
