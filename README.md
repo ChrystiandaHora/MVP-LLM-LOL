@@ -4,7 +4,7 @@ MVP da pós-graduação PUC-Rio: um classificador que, a partir das estatística
 10 primeiros minutos de uma partida ranqueada de League of Legends, prevê se o
 **time azul vence**.
 
-- **Notebook (Colab):** [abrir no Colab](https://colab.research.google.com/drive/1SeXsh_p1fONxEnxOaGmC0YZbihG9_Og6)
+- **Notebook (Colab):** [abrir no Colab](https://colab.research.google.com/github/ChrystiandaHora/MVP-LLM-LOL/blob/main/notebook/mvp_lol_10min.ipynb)
 - **Vídeo (até 3 min):** [assistir no YouTube](https://youtu.be/HKYOUuApDsg)
 
 ## Dataset
