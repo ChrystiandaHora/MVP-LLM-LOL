@@ -5,7 +5,7 @@ MVP da pós-graduação PUC-Rio: um classificador que, a partir das estatística
 **time azul vence**.
 
 - **Notebook (Colab):** [abrir no Colab](https://colab.research.google.com/drive/1SeXsh_p1fONxEnxOaGmC0YZbihG9_Og6)
-- **Vídeo (até 3 min):** _link a adicionar_
+- **Vídeo (até 3 min):** [assistir no YouTube](https://youtu.be/HKYOUuApDsg)
 
 ## Dataset
 
