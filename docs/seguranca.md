@@ -41,14 +41,17 @@ Software Seguro se aplicam a este problema.
 
 ## Superfície de ataque e configuração
 
-- Sem banco de dados, sem login e sem segredos no código.
+- Sem segredos no código. O único banco é o SQLite local do histórico, sem dados
+  pessoais. Não há login: qualquer um que acesse a API pode ler ou apagar o
+  histórico, o que só é aceitável porque o MVP roda localmente.
 - O servidor roda com `debug=False` (o modo debug do Flask permite executar código remoto).
 - O CORS é aberto (`*`) só para uso local; em produção, `ALLOWED_ORIGINS` deve
   listar apenas o domínio do front-end.
 - As dependências têm versões fixas em `requirements.txt`.
 - No Docker, a API roda com um usuário sem privilégios (não root), no gunicorn em
-  vez do servidor de desenvolvimento do Flask, e a imagem final não leva testes,
-  dataset nem ferramentas de desenvolvimento.
+  vez do servidor de desenvolvimento do Flask, e a imagem final não leva os
+  arquivos de teste nem o dataset. O PyTest vai instalado nela porque o projeto
+  usa um único `requirements.txt`, mas não é executado.
 - O build da imagem roda o PyTest: um modelo que não atinja os requisitos não gera
   imagem e, portanto, não é implantado.
 - O nginx do front envia Content-Security-Policy (só fala com a própria origem e com
