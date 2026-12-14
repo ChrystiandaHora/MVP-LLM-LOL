@@ -107,7 +107,7 @@ git clone https://github.com/ChrystiandaHora/MVP-LLM-LOL.git
 cd MVP-LLM-LOL
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 ```
 
 **2. (Opcional) Gerar o modelo de novo** (cerca de 1 minuto)

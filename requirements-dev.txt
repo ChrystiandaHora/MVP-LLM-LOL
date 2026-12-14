@@ -1,4 +1,0 @@
--r requirements.txt
-
-# Testes
-pytest==9.0.3

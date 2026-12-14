@@ -1,7 +1,7 @@
 # API do MVP em três etapas:
-#   base    -> Python + dependências de produção
+#   base    -> Python + dependências (requirements.txt)
 #   test    -> roda o PyTest (preditor, API e barreira de desempenho do modelo)
-#   runtime -> imagem final, só com o necessário para servir a API
+#   runtime -> imagem final, com o código da API e o modelo
 # A etapa runtime copia um arquivo gerado pela etapa test: se algum teste falhar,
 # a imagem não é construída e o modelo ruim não chega a ser implantado.
 
@@ -16,8 +16,6 @@ RUN pip install -r requirements.txt
 
 
 FROM base AS test
-COPY requirements-dev.txt .
-RUN pip install -r requirements-dev.txt
 COPY pyproject.toml .
 COPY ml/features.py ml/features.py
 COPY api/ api/
