@@ -11,8 +11,10 @@ no Colab sem nenhum arquivo do repositório.
 
 ## Rodar localmente
 
+Com o ambiente do projeto criado e ativado (veja o README principal):
+
 ```bash
-uv pip install --python .venv/bin/python ipykernel matplotlib
+pip install ipykernel matplotlib
 ```
 
 Abra o notebook no VS Code (ou Jupyter) com o kernel da `.venv` e use
